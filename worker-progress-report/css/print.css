@@ -1,0 +1,61 @@
+/* ==================================================================
+   Worker Progress Report — print.css
+   ------------------------------------------------------------------
+   Loaded only for @media print. Produces a faithful 3-page A4
+   printout: no application chrome, no shadows, correct page breaks.
+   ================================================================== */
+
+/*
+ * The reference PDF's actual page size is US Letter (8.5in x 11in /
+ * 612 x 792pt), not ISO A4 — confirmed from the source file's page
+ * geometry. Printing at Letter keeps this stylesheet's output
+ * proportional to both the source document and the on-screen preview
+ * (which is also sized at 8.5in). See README "Assumptions".
+ */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+body {
+  background: #ffffff !important;
+}
+
+.no-print,
+.dataset-note {
+  display: none !important;
+}
+
+.document-shell {
+  display: block;
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+}
+
+.report-page {
+  box-shadow: none;
+  border-radius: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  break-after: page;
+  page-break-after: always;
+}
+
+.report-page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+.report-page__inner {
+  min-height: 100vh;
+  padding: 0.6in 0.65in;
+}
+
+.checkbox-box,
+.text-box,
+.report-section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

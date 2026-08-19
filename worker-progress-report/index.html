@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Worker Progress Report — Dynamic Document Generator</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/print.css" media="print" />
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- APPLICATION SHELL (excluded from print via print.css)         -->
+  <!-- ============================================================ -->
+  <header class="app-bar no-print">
+    <div class="app-bar__title">
+      <h1>Worker Progress Report</h1>
+      <p>Dynamic Document Generator</p>
+    </div>
+
+    <div class="app-bar__controls">
+      <label class="dataset-picker" for="dataset-select">
+        Dataset
+        <select id="dataset-select" aria-label="Choose a sample dataset">
+          <option value="reference">Reference Data</option>
+          <option value="alternative">Alternative Data (Demo)</option>
+          <option value="recoveryComplete">Recovery Data (Demo)</option>
+        </select>
+      </label>
+      <button id="print-button" type="button" class="btn-print">
+        Print / Preview
+      </button>
+    </div>
+  </header>
+
+  <p class="dataset-note no-print" id="dataset-note" aria-live="polite"></p>
+
+  <!-- ============================================================ -->
+  <!-- DOCUMENT PREVIEW                                              -->
+  <!-- ============================================================ -->
+  <main class="document-shell">
+
+    <!-- ---------------------------- PAGE 1 ---------------------------- -->
+    <article class="report-page" id="page-1" aria-label="Page 1 of 3">
+      <div class="report-page__inner">
+
+        <header class="report-header" id="report-header"><!-- renderer: renderHeader() --></header>
+
+        <p class="worker-intro">
+          <span class="fill fill--name" data-field="workerName"></span>
+          provided the following updates in relation to their claim:
+        </p>
+
+        <section class="report-section" aria-labelledby="rtw-heading">
+          <h2 id="rtw-heading">Return to Work</h2>
+
+          <div class="checkbox-box" id="box-rtw-status" data-checkbox-group="rtwStatus"><!-- renderer --></div>
+
+          <div class="checkbox-box" id="box-work-status" data-checkbox-group="workStatus"><!-- renderer --></div>
+
+          <div class="text-box">
+            <p class="text-box__label">My return to work is going:</p>
+            <p class="fill" data-field="returnToWork.progress"></p>
+          </div>
+
+          <p class="field-line">
+            I expect to return to work on:
+            <span class="field-line__value fill" data-field="returnToWork.expectedReturnDate"></span>
+            <span class="field-line__caption">Date</span>
+          </p>
+
+          <div class="text-box">
+            <p class="text-box__label">I have the following concerns about returning to work:</p>
+            <p class="fill" data-field="returnToWork.concerns"></p>
+          </div>
+
+          <p class="field-line field-line--split">
+            I was most recently in contact with:
+            <span class="field-line__value fill" data-field="returnToWork.employerContact.name"></span>
+            on
+            <span class="field-line__value fill" data-field="returnToWork.employerContact.date"></span>
+          </p>
+          <p class="field-line__captions field-line__captions--split">
+            <span>(Name of employer contact)</span>
+            <span>Date</span>
+          </p>
+        </section>
+
+        <section class="report-section" aria-labelledby="recovery-heading">
+          <h2 id="recovery-heading">Recovery</h2>
+
+          <div class="checkbox-box" id="box-recovery-status" data-checkbox-group="recoveryStatus"><!-- renderer --></div>
+
+          <div class="text-box">
+            <p class="text-box__label">I have provided the following comments about my recovery:</p>
+            <p class="fill" data-field="recovery.comments"></p>
+          </div>
+        </section>
+
+        <footer class="report-footer" data-page="1"><!-- renderer: renderFooter() --></footer>
+      </div>
+    </article>
+
+    <!-- ---------------------------- PAGE 2 ---------------------------- -->
+    <article class="report-page" id="page-2" aria-label="Page 2 of 3">
+      <div class="report-page__inner">
+
+        <section class="report-section report-section--tight" aria-labelledby="pain-heading">
+          <p class="pain-scale__prompt" id="pain-heading">
+            I rate my current pain/discomfort on a scale of 1-10, where 1 is no pain and 10 is severe pain out of 10.
+          </p>
+          <div class="pain-scale" id="pain-scale" data-checkbox-group="painLevel"><!-- renderer --></div>
+        </section>
+
+        <div class="checkbox-box" id="box-treatment-status" data-checkbox-group="treatmentStatus"><!-- renderer --></div>
+
+        <p class="field-line field-line--split">
+          My last medical treatment was
+          <span class="field-line__value fill" data-field="medical.treatment.lastTreatment.date"></span>
+          from
+          <span class="field-line__value fill" data-field="medical.treatment.lastTreatment.providerName"></span>
+        </p>
+        <p class="field-line__captions field-line__captions--split">
+          <span>Date</span>
+          <span>(Medical Provider Name)</span>
+        </p>
+
+        <p class="field-line field-line--split">
+          My next medical treatment is
+          <span class="field-line__value fill" data-field="medical.treatment.nextTreatment.date"></span>
+          from
+          <span class="field-line__value fill" data-field="medical.treatment.nextTreatment.providerName"></span>
+        </p>
+        <p class="field-line__captions field-line__captions--split">
+          <span>Date</span>
+          <span>(Medical Provider Name)</span>
+        </p>
+
+        <p class="field-line">
+          I am attending a Chiropractor or Physiotherapist
+          <span class="field-line__value fill field-line__value--wide" data-field="medical.treatment.therapyFrequency"></span>
+        </p>
+        <p class="field-line__captions">
+          <span>(Frequency)</span>
+        </p>
+
+        <div class="checkbox-box" id="box-medication-status" data-checkbox-group="medicationStatus"><!-- renderer --></div>
+
+        <div class="checkbox-box" id="box-exercise-status" data-checkbox-group="exerciseStatus"><!-- renderer --></div>
+
+        <div class="text-box">
+          <p class="text-box__label">List the exercises you are doing:</p>
+          <p class="fill" data-field="medical.exercises.list"></p>
+        </div>
+
+        <section class="report-section" aria-labelledby="other-heading">
+          <h2 id="other-heading">Other Information</h2>
+          <div class="text-box">
+            <p class="text-box__label">I would like to provide the following additional information about my claim/injury:</p>
+            <p class="fill" data-field="additionalInformation"></p>
+          </div>
+        </section>
+
+        <footer class="report-footer" data-page="2"><!-- renderer: renderFooter() --></footer>
+      </div>
+    </article>
+
+    <!-- ---------------------------- PAGE 3 ---------------------------- -->
+    <article class="report-page" id="page-3" aria-label="Page 3 of 3">
+      <div class="report-page__inner">
+
+        <section class="certification-section" aria-label="Certification">
+          <div class="certification-item">
+            <span class="checkbox checkbox--checked" id="cert-check" role="checkbox" aria-checked="true"></span>
+            <p>
+              I certify that the information given on this form is true, correct and complete to the best of my
+              knowledge. I agree to notify the Workers Compensation Board of Manitoba (WCB) immediately once I
+              return to any form of work and/or employment. I understand that it is an offence to knowingly make
+              a false statement to the WCB. I also understand that it is an offence to withhold information from
+              WCB which affects my entitlement to compensation (e.g., full or partial recovery from injury, ability to
+              return to work, sources of additional income, etc.). I understand that refusing to co-operate with, or
+              follow my treatment, may result in the WCB reducing or suspending my benefits.
+            </p>
+          </div>
+
+          <div class="certification-item">
+            <span class="checkbox checkbox--checked" id="privacy-check" role="checkbox" aria-checked="true"></span>
+            <p>
+              I understand that the <a href="#" class="privacy-link" onclick="return false;">Privacy Notice</a> applies to the personal information collected in this document.
+            </p>
+          </div>
+        </section>
+
+        <footer class="report-footer" data-page="3"><!-- renderer: renderFooter() --></footer>
+      </div>
+    </article>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

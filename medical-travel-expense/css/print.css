@@ -1,0 +1,51 @@
+/* =========================================================================
+   print.css
+   Loaded with media="print" — only applies when printing / using the
+   browser's print preview (Ctrl+P or the Print / Preview button).
+   ========================================================================= */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+html, body {
+  background: #ffffff !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide anything the user shouldn't see in the printed output */
+.no-print {
+  display: none !important;
+}
+
+.document-shell {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  max-width: none;
+}
+
+.a4-page {
+  box-shadow: none;
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.a4-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Prevent a table from being split across a print boundary where possible */
+table.doc-table,
+.doc-section {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
